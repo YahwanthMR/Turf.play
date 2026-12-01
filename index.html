@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TurfVerse | Play. Refresh. Repeat.</title>
+<style>
+:root{--green:#219b62;--green-dark:#16834e;--ink:#193b2b;--muted:#78857e;--pale:#f4faf6;--line:#e7eee9}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:85px}
+body{font-family:Inter,"Segoe UI",Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.6}
+a{text-decoration:none;color:inherit}button,input,select{font:inherit}
+.navbar{height:96px;position:sticky;top:0;z-index:10;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 max(8%,calc((100% - 1290px)/2));box-shadow:0 2px 14px #193b2b0b}
+.logo{font-size:34px;font-weight:850;letter-spacing:-1.5px;display:flex;align-items:center;gap:12px}.logo-icon{font-size:30px}.logo-green,.footer-brand span{color:var(--green)}
+.nav-links{display:flex;gap:36px;font-weight:600;font-size:16px;color:#34483c}.nav-links a:hover,.login:hover{color:var(--green)}
+.nav-actions{display:flex;align-items:center;gap:25px;font-weight:600}.login{display:flex;align-items:center;gap:8px}
+.signup,.hero-btn,.confirm{background:var(--green);color:#fff;border:0;border-radius:9px;padding:15px 27px;font-weight:750;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:13px;box-shadow:0 7px 18px #219b6226;transition:.2s}
+.signup{padding:14px 27px}.signup:hover,.hero-btn:hover,.confirm:hover{background:var(--green-dark);transform:translateY(-2px)}
+.menu{display:none;border:0;background:none;font-size:28px;color:var(--ink)}
+.hero{min-height:705px;background:linear-gradient(90deg,rgba(0,25,15,.78),rgba(0,30,17,.58) 55%,rgba(0,30,17,.53)),url('https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=2000&q=90') center 48%/cover;position:relative;display:flex;align-items:center;padding:65px max(3.4%,calc((100% - 1430px)/2))}
+.hero-inner{width:100%;display:grid;grid-template-columns:1fr 438px;gap:5%;align-items:center}
+.hero-copy{color:#fff;max-width:690px}.tag{color:#31c981;letter-spacing:2px;font-size:14px;font-weight:850}.hero h1{font-size:clamp(46px,5.1vw,76px);line-height:1.13;letter-spacing:-2px;margin:28px 0}.hero h1 span{color:#38d18b}.hero-copy p{font-size:19px;line-height:1.8;max-width:630px;margin-bottom:37px}.hero-btn{font-size:17px;padding:17px 29px}.features{display:flex;gap:32px;margin-top:38px;font-weight:600}.features span{display:flex;align-items:center;gap:9px}
+.booking{background:#fff;border-radius:18px;padding:30px;box-shadow:0 20px 55px #00180d40;color:var(--ink)}
+.booking-head{display:flex;gap:16px;align-items:center;margin-bottom:25px}.ball{height:70px;width:70px;border-radius:15px;background:#e8f7ef;display:grid;place-items:center;font-size:31px}.booking h2{font-size:24px;line-height:1.3}.booking-head p{color:var(--muted);font-size:14px}
+.booking label{display:block;font-weight:700;font-size:14px;margin:12px 0 7px}.field{height:55px;border:1px solid #dfe8e2;border-radius:10px;display:flex;align-items:center;padding:0 15px;gap:12px;color:var(--green)}.field:focus-within{border-color:var(--green);box-shadow:0 0 0 3px #219b6218}.field input,.field select{border:0;outline:0;width:100%;height:100%;background:transparent;color:#59665e;font-size:15px}.field select option{color:#243b2e}.booking-actions{display:flex;gap:12px;margin-top:24px}.confirm{flex:1;height:62px;font-size:16px}.clear{height:62px;padding:0 23px;border:1px solid #dfe8e2;border-radius:13px;background:#fff;color:#68766d;cursor:pointer}
+.hero-foot{position:absolute;bottom:18px;left:7%;right:7%;display:flex;justify-content:space-between;color:#fff;font-size:12px;font-weight:800;letter-spacing:2px}
+.section{padding:105px max(8%,calc((100% - 1290px)/2))}.about{display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:center}.about-photo{position:relative}.about-photo img{width:100%;height:465px;object-fit:cover;border-radius:14px}.passion{position:absolute;right:-15px;bottom:25px;background:#fff;border-radius:14px;padding:18px 27px;box-shadow:0 8px 30px #0002;display:flex;flex-direction:column}.passion strong{font-size:30px;color:var(--green)}.passion span{font-size:13px;color:var(--muted)}
+.about-copy .tag,.section-head .tag{color:var(--green)}.about-copy h2{font-size:52px;line-height:1.2;margin:16px 0 28px;letter-spacing:-1px}.about-copy h2 span{color:var(--green)}.about-copy>p{font-size:18px;color:var(--muted);line-height:2}.stats{display:flex;gap:55px;margin-top:35px}.stats div{display:flex;flex-direction:column}.stats strong{font-size:29px;color:var(--green)}.stats span{font-size:14px;color:var(--muted)}
+.services,.refreshments{background:var(--pale);max-width:none}.section-head{text-align:center;margin-bottom:52px}.section-head h2{font-size:48px;letter-spacing:-1px;margin:10px 0}.section-head p{font-size:18px;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;max-width:1290px;margin:auto}.service-card,.turf-card,.drink-card{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 10px 28px #1a49300a;transition:.2s}.service-card:hover,.turf-card:hover,.drink-card:hover{transform:translateY(-5px);box-shadow:0 15px 35px #1a493018}
+.service-card img{width:100%;height:250px;object-fit:cover}.service-card div{padding:23px 26px 28px}.service-card h3{font-size:22px;margin-bottom:8px}.service-card p{color:var(--muted);font-size:16px}
+.turf-card img{width:100%;height:228px;object-fit:cover}.turf-info{padding:24px 26px}.turf-info h3{font-size:25px;margin-bottom:7px}.place{color:var(--muted);font-size:16px}.desc{margin:17px 0;color:#64736a;font-size:16px}.pills{display:flex;gap:10px;margin-bottom:24px}.pills span{background:#e8f6ed;color:#24844f;border-radius:30px;padding:6px 15px;font-size:13px;font-weight:700}.turf-bottom{border-top:1px solid var(--line);padding-top:20px;display:flex;justify-content:space-between;align-items:center}.price{font-size:25px;color:#23864e;font-weight:800}.price small{font-size:13px;color:var(--muted);font-weight:400}.details{border:0;background:var(--green);color:white;border-radius:10px;padding:13px 19px;font-weight:750;cursor:pointer}
+.drink-card img{width:100%;height:265px;object-fit:cover}.drink-info{padding:19px 24px 24px}.drink-info h3{font-size:21px}.drink-info p{color:var(--muted);margin:6px 0 16px}.drink-info strong{font-size:20px;color:var(--ink)}
+.footer{background:#123d2a;color:#c6ded0;padding:48px max(8%,calc((100% - 1290px)/2));display:flex;align-items:center;justify-content:space-between;gap:25px}.footer h2{font-size:32px;color:#fff}.footer p{font-size:15px}.copyright{font-size:13px!important}
+.modal{display:none;position:fixed;inset:0;background:#00190dbb;z-index:30;align-items:center;justify-content:center;padding:20px}.modal.show{display:flex}.modal-box{width:min(450px,100%);background:#fff;border-radius:16px;padding:30px;position:relative}.modal-box h2{font-size:25px;margin-bottom:8px}.modal-box p{color:var(--muted);margin:8px 0 17px}.modal-close{position:absolute;right:17px;top:12px;background:none;border:0;font-size:28px;cursor:pointer}.modal-box input{width:100%;padding:13px;border:1px solid var(--line);border-radius:8px;margin:7px 0 12px}.modal-box .confirm{width:100%;height:50px}.message{display:none;background:#e8f7ef;color:#17683d;border-radius:8px;padding:12px;margin-top:13px;font-size:14px}
+@media(max-width:1050px){.navbar{padding:0 4%}.nav-links{gap:17px}.hero-inner{grid-template-columns:1fr 400px}.section{padding-left:5%;padding-right:5%}.hero{padding-left:4%;padding-right:4%}}
+@media(max-width:760px){.navbar{height:76px;padding:0 5%}.logo{font-size:27px}.nav-links,.nav-actions{display:none}.menu{display:block}.nav-links.open{display:flex;position:absolute;top:76px;left:0;right:0;background:white;padding:22px 6%;flex-direction:column;gap:16px;box-shadow:0 10px 15px #0001}.hero{padding:45px 5% 80px}.hero-inner{grid-template-columns:1fr;gap:35px}.hero h1{font-size:48px}.hero-copy p{font-size:16px}.booking{max-width:520px;width:100%;margin:auto}.hero-foot{left:5%;right:5%;font-size:9px}.section{padding:75px 5%}.about{grid-template-columns:1fr;gap:35px}.about-photo img{height:300px}.about-copy h2{font-size:42px}.stats{gap:30px}.section-head h2{font-size:34px}.section-head p{font-size:15px}.cards{grid-template-columns:1fr;max-width:500px}.service-card img,.turf-card img,.drink-card img{height:230px}.footer{flex-direction:column;text-align:center;padding:40px 5%}}
+</style>
+</head>
+<body>
+<nav class="navbar">
+  <a class="logo" href="#"><span class="logo-icon">⚽</span><span>Turf<span class="logo-green">Verse</span></span></a>
+  <div class="nav-links" id="navLinks"><a href="#">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="#turfs">Explore Turfs</a><a href="#refreshments">Refreshments</a></div>
+  <div class="nav-actions"><a class="login" href="#" data-auth="login">♙ Login</a><a class="signup" href="#" data-auth="register">Sign Up</a></div>
+  <button class="menu" id="menu" aria-label="Open menu">☰</button>
+</nav>
+<section class="hero">
+ <div class="hero-inner">
+  <div class="hero-copy"><span class="tag">🏆 WELCOME TO TURFVERSE</span><h1>Choose Your Turf.<br><span>Play Your Game.</span></h1><p>Discover premium sports turfs near you. Book your perfect playing space and enjoy every moment on the field.</p><a class="hero-btn" href="#turfs">Explore Turfs <span>→</span></a><div class="features"><span>♧ Easy Booking</span><span>♙ All Sports</span></div></div>
+  <div class="booking"><div class="booking-head"><div class="ball">⚽</div><div><h2>Book Your Turf</h2><p>Find your perfect playing ground</p></div></div>
+   <form id="bookingForm">
+    <label for="location">Location</label><div class="field">♧ <input id="location" placeholder="Enter your location" required></div>
+    <label for="sport">Select Sport</label><div class="field">🏆 <select id="sport" required><option value="">Select sport</option><option>Football</option><option>Cricket</option><option>Badminton</option><option>Basketball</option></select></div>
+    <label for="date">Booking Date</label><div class="field">▦ <input id="date" type="date" required></div>
+    <label for="time">Preferred Time</label><div class="field">◷ <select id="time" required><option value="">Select time</option><option>6 AM - 7 AM</option><option>7 AM - 8 AM</option><option>8 AM - 9 AM</option><option>4 PM - 5 PM</option><option>5 PM - 6 PM</option><option>6 PM - 7 PM</option><option>7 PM - 8 PM</option></select></div>
+    <div class="booking-actions"><button class="confirm" type="submit">Confirm Booking <span>→</span></button><button class="clear" type="reset">Clear</button></div>
+   </form>
+  </div>
+ </div>
+ <div class="hero-foot"><span>PLAY MORE. WORRY LESS.</span><span>BOOK YOUR GAME TODAY ↓</span></div>
+</section>
+<section class="about section" id="about">
+ <div class="about-photo"><img src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=1100&q=90" alt="Football ground"><div class="passion"><strong>100%</strong><span>Passion for Sports</span></div></div>
+ <div class="about-copy"><span class="tag">ABOUT TURFVERSE</span><h2>Your Game.<br><span>Your Ground.</span></h2><p>TurfVerse makes sports booking simple. Find quality sports facilities, reserve your favourite time slots and enjoy refreshments without the hassle.</p><div class="stats"><div><strong>Easy</strong><span>Booking</span></div><div><strong>Fast</strong><span>Reservations</span></div><div><strong>One</strong><span>Platform</span></div></div></div>
+</section>
+<section class="services section" id="services"><div class="section-head"><span class="tag">WHAT WE OFFER</span><h2>Everything for Your Game</h2><p>More than just a place to play.</p></div><div class="cards">
+ <article class="service-card"><img src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=900&q=85" alt="Football stadium"><div><h3>Turf Booking</h3><p>Find and reserve your favourite sports ground.</p></div></article>
+ <article class="service-card"><img src="https://images.unsplash.com/photo-1519861531473-9200262188bf?auto=format&fit=crop&w=900&q=85" alt="Sports court"><div><h3>Multiple Sports</h3><p>Explore facilities for different sports.</p></div></article>
+ <article class="service-card"><img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=900&q=85" alt="Refreshments"><div><h3>Refreshments</h3><p>Order drinks and refreshments for your game.</p></div></article>
+</div></section>
+<section class="turfs section" id="turfs"><div class="section-head"><span class="tag">FIND YOUR PLAYGROUND</span><h2>Explore Popular Turfs</h2><p>Discover a place where your game comes alive.</p></div><div class="cards">
+ <article class="turf-card"><img src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=900&q=85" alt="Green Arena"><div class="turf-info"><h3>Green Arena</h3><p class="place">⌖ Electronic City, Bengaluru</p><p class="desc">Football turf for 5-a-side matches</p><div class="pills"><span>Football</span></div><div class="turf-bottom"><div class="price">₹800 <small>/ hour</small></div><button class="details" data-turf="Green Arena">View Details →</button></div></div></article>
+ <article class="turf-card"><img src="https://images.unsplash.com/photo-1531415074968-036ba1b575da?auto=format&fit=crop&w=900&q=85" alt="Cricket Zone"><div class="turf-info"><h3>Cricket Zone</h3><p class="place">⌖ Whitefield, Bengaluru</p><p class="desc">Spacious cricket turf</p><div class="pills"><span>Cricket</span></div><div class="turf-bottom"><div class="price">₹1000 <small>/ hour</small></div><button class="details" data-turf="Cricket Zone">View Details →</button></div></div></article>
+ <article class="turf-card"><img src="https://images.unsplash.com/photo-1519861531473-9200262188bf?auto=format&fit=crop&w=900&q=85" alt="Sports Hub"><div class="turf-info"><h3>Sports Hub</h3><p class="place">⌖ BTM Layout, Bengaluru</p><p class="desc">Multi-sport turf for football and cricket</p><div class="pills"><span>Football</span><span>Cricket</span></div><div class="turf-bottom"><div class="price">₹1200 <small>/ hour</small></div><button class="details" data-turf="Sports Hub">View Details →</button></div></div></article>
+</div></section>
+<section class="refreshments section" id="refreshments"><div class="section-head"><span class="tag">STAY REFRESHED</span><h2>Refresh After the Game</h2><p>Recharge yourself with refreshing drinks.</p></div><div class="cards">
+ <article class="drink-card"><img src="https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=900&q=85" alt="Mineral Water"><div class="drink-info"><h3>Mineral Water</h3><p>Chilled drinking water.</p><strong>₹20</strong></div></article>
+ <article class="drink-card"><img src="https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&w=900&q=85" alt="Fresh Juice"><div class="drink-info"><h3>Fresh Juice</h3><p>Fresh orange juice</p><strong>₹60</strong></div></article>
+ <article class="drink-card"><img src="https://images.unsplash.com/photo-1622543925917-763c34d1a86e?auto=format&fit=crop&w=900&q=85" alt="Energy Drink"><div class="drink-info"><h3>Energy Drink</h3><p>Refreshing energy drink</p><strong>₹80</strong></div></article>
+</div></section>
+<footer class="footer"><div class="footer-brand"><h2>Turf<span>Verse</span></h2><p>Play. Refresh. Repeat.</p></div><p>Find your ground. Enjoy your game.</p><p class="copyright">© 2026 TurfVerse. All rights reserved.</p></footer>
+<div class="modal" id="modal"><div class="modal-box"><button class="modal-close" id="closeModal">×</button><div id="modalContent"></div></div></div>
+<script>
+const $=id=>document.getElementById(id),modal=$('modal'),content=$('modalContent');
+const localToday=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);$('date').min=localToday;
+$('menu').addEventListener('click',()=>$('navLinks').classList.toggle('open'));
+document.querySelectorAll('#navLinks a').forEach(a=>a.addEventListener('click',()=>$('navLinks').classList.remove('open')));
+function show(html){content.innerHTML=html;modal.classList.add('show')}
+function close(){modal.classList.remove('show')}
+$('closeModal').addEventListener('click',close);modal.addEventListener('click',e=>{if(e.target===modal)close()});
+document.querySelectorAll('[data-auth]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();let register=a.dataset.auth==='register';show(`<h2>${register?'Create an Account':'Welcome Back'}</h2><p>${register?'Sign up to start booking your favourite turf.':'Log in to continue to TurfVerse.'}</p><form id="authForm">${register?'<input placeholder="Full name" required>':''}<input type="email" placeholder="Email address" required><input type="password" placeholder="Password" minlength="6" required><button class="confirm" type="submit">${register?'Sign Up':'Login'}</button></form><div class="message" id="authMessage">This is a front-end demo. Connect a backend to enable real accounts.</div>`);$('authForm').addEventListener('submit',e=>{e.preventDefault();$('authMessage').style.display='block'})}));
+$('bookingForm').addEventListener('submit',e=>{e.preventDefault();let d={location:$('location').value,sport:$('sport').value,date:$('date').value,time:$('time').value};show(`<h2>Confirm Your Booking</h2><p><b>Location:</b> ${d.location}<br><b>Sport:</b> ${d.sport}<br><b>Date:</b> ${d.date}<br><b>Time:</b> ${d.time}</p><button class="confirm" id="sendBooking">Submit Booking Request</button><div class="message" id="bookingMessage">Demo booking request submitted. This does not create a live reservation or take payment.</div>`);$('sendBooking').addEventListener('click',()=>$('bookingMessage').style.display='block')});
+const turfData={'Green Arena':['Electronic City, Bengaluru','Football turf for 5-a-side matches','₹800 / hour'],'Cricket Zone':['Whitefield, Bengaluru','Spacious cricket turf','₹1000 / hour'],'Sports Hub':['BTM Layout, Bengaluru','Multi-sport turf for football and cricket','₹1200 / hour']};
+document.querySelectorAll('[data-turf]').forEach(b=>b.addEventListener('click',()=>{let n=b.dataset.turf,d=turfData[n];show(`<h2>${n}</h2><p><b>Location:</b> ${d[0]}</p><p>${d[1]}</p><p><b>Price:</b> ${d[2]}</p><button class="confirm" id="bookTurf">Book this turf</button>`);$('bookTurf').addEventListener('click',()=>{close();$('location').value=d[0];$('sport').value=n==='Cricket Zone'?'Cricket':'Football';window.scrollTo({top:0,behavior:'smooth'});$('date').focus()})}));
+</script>
+</body>
+</html>
